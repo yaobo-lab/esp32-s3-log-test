@@ -1,0 +1,63 @@
+[package]
+name = "app"
+version = "0.0.0"
+description = "app"
+readme = "README.md"
+keywords = ["esp-hal", "esp32"]
+license = "MIT"
+edition = "2024"
+
+  
+[dependencies]
+
+# 标准打印日志
+esp-hal = { version = "1.0.0-beta.1", features = ["unstable","esp32s3"] }
+
+esp-backtrace = { version = "0.16.0", features = ["exception-handler","panic-handler","println","esp32s3"] ,optional =true }
+
+esp-println = { version = "0.14.0", default-features = false, features = ["critical-section", "colors","esp32s3"] ,optional =true}
+log = { version = "0.4", optional = true }
+
+defmt = { version = "1.0.1", optional = true }
+defmt-rtt ={ version = "1.0.0" , optional = true}
+
+# rtt
+rtt-log = {version = "0.5.1",optional = true}
+
+[features]
+default = [ 
+    "rtt", 
+]
+
+
+rtt=[
+    "dep:rtt-log",
+    "dep:log",
+]
+
+log = [
+    "dep:log",
+    "dep:esp-println",
+    "dep:esp-backtrace",
+    "esp-hal/log-04",
+    "esp-println/log-04",
+    "esp-println/uart", 
+]
+
+defmt = [
+    "dep:defmt",
+    "dep:defmt-rtt", 
+    "esp-hal/defmt", 
+]
+
+jtag = [
+    "dep:esp-println",
+    "dep:esp-backtrace",
+    "esp-println/jtag-serial", 
+    ]
+
+uart = [
+    "dep:esp-println",
+    "dep:esp-backtrace",
+    "esp-println/uart", 
+    ]

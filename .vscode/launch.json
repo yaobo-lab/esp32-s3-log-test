@@ -1,0 +1,35 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "probe-rs-launch",
+            "type": "probe-rs-debug",
+            "request": "launch",    
+            "cwd": "${workspaceFolder}",
+            "chip": "esp32s3",   
+            "runtimeExecutable": "probe-rs",  
+            "runtimeArgs": [
+                "dap-server"
+            ],  
+            "flashingConfig": {
+                "flashingEnabled": true,
+                "haltAfterReset": false,
+                "formatOptions": {
+                    "binaryFormat": "idf"
+                }
+            },
+            "coreConfigs": [
+                {
+                    "coreIndex": 0,                                      
+                    "programBinary": "target/xtensa-esp32s3-none-elf/debug/app",
+                    "rttEnabled": true                                
+                }
+            ],
+            "env": {
+                "DEFMT_LOG": "debug",
+                "ESP_LOG":"debug"
+            },
+            "consoleLogLevel": "Console"  
+        }       
+    ]
+}
